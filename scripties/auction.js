@@ -18,6 +18,30 @@ if (wrap && section) {
     updateSectionHeight();
 }
 
+// view profile button
+const user = {
+        displayName: "displaynamethats20__",
+        username: `artist67_25charactersaaugh`,
+        profileImage: null,
+        tags: ["lorem", "ipsum", "dolor", "sit"],
+        images: "",
+        profileHref: "../pages/profile.html" + "?embed=1",
+        
+    }
+
+const profbutton = document.querySelector("#hostprofile>button")
+profbutton.addEventListener("click", () => {
+                profbutton.dispatchEvent(new CustomEvent("open-a-profile", {
+                    bubbles: true,
+                    composed: true,
+                    detail: {
+                        url: user.profileHref,
+                        name: user.displayName,
+                        color: getComputedStyle(profbutton).getPropertyValue("--accent-color").trim()
+                    }
+                }));
+            });
+
 
 // simulation
 

@@ -61,31 +61,3 @@ function generatecards(mainID, elementnum, seemorehref, variant = "full", users 
     }
 }
 
-// iframe silliness
-function openOverlayFrame({ url, title, color }) {
-  if (!url) return;
-
-  const frame = document.createElement("app-iframe");
-  frame.setAttribute("src", url);
-  frame.setAttribute("title", title);
-  if (color) {
-    frame.setAttribute("framecolor", color);
-  }
-  document.body.appendChild(frame);
-}
-
-document.body.addEventListener("open-a-profile", (event) => {
-  openOverlayFrame({
-    url: event.detail.url,
-    title: `${event.detail.name}'s profile`,
-    color: event.detail.color
-  });
-});
-
-document.body.addEventListener("open-an-auction", (event) => {
-  openOverlayFrame({
-    url: event.detail.url,
-    title: `${event.detail.name}'s auction`,
-    color: event.detail.color
-  });
-});
