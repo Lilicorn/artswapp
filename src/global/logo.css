@@ -8,19 +8,19 @@ logo-div {
 }
 
 logo-div:hover {
-    transform: scale(1.05);
+    transform: scale(1.02);
 }
 
-* {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-}
-
-a {
+logo-div>a {
     display: block;
     width: 100%;
     height: 100%;
+
+}
+
+logo-div>a:hover {
+    transform: scale(1);
+
 }
 
 .logo {
@@ -30,10 +30,11 @@ a {
     margin: 0 auto;
 }
 
-img {
+.logo img {
     position: absolute;
     z-index: 0;
     height: 40px;
+    width: auto;
     padding: 0;
     transform: translateX(0) scale(1);
     transform-origin: center;
@@ -88,13 +89,13 @@ img {
     height: 45px;
 }
 
-img:hover:not(#S) {
+logo-div img:hover:not(#S) {
     z-index: 1;
     transform: translateY(0) scale(1.1);
     animation: float 1s ease-in-out infinite alternate;
 }
 
-img:hover~img {
+logo-div img:hover~img {
     transform: translateX(5px) scale(1);
 }
 
@@ -108,7 +109,7 @@ img:hover~img {
     transform: translateX(-5px) scale(1);
 }
 
-#S:hover {
+.logo #S:hover {
     top: 9px;
     scale: 1.1;
     rotate: 360deg;
