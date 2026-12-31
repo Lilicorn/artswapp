@@ -37,7 +37,7 @@ main{
   display: grid;
   gap: 20px;
   grid-template-columns: repeat(3, 1fr);
-  align-items: start;
+  justify-content: center;
 }
 
 
@@ -164,17 +164,34 @@ main section:not(.profile-header){
   padding: 10px;
   align-content: start !important;
   overflow: hidden;
+
+  animation: mini-float 1s ease-in-out infinite alternate;
   
 }
-
-.profile-header, .tags{
-  grid-column: span 3;
+main section:not(.profile-header):nth-child(2), main section:not(.profile-header):nth-child(5){
+  animation-delay: 0.5s;
 }
 
-.bio{
+
+
+
+main section:not(.profile-header, .tags){
+  margin: auto;
+}
+
+ .tags{
   grid-column: span 2;
+  
   height: 0;
   min-height: 100%;
+}
+
+.bio, .profile-header{
+  grid-column: span 3;
+}
+.bio{
+  height: 200px;
+  width: 90%;
 }
 
 .socials{
@@ -183,7 +200,8 @@ main section:not(.profile-header){
 
 .portfolio, .swaps{
   grid-column: span 3;
-  height: 300px;
+  height: 200px;
+  width: 95%;
 }
 
 main section:not(.profile-header) p{
@@ -229,13 +247,26 @@ main section:not(.profile-header) h2{
 }
 
 .images{
-  background-color: var(--background-color);
-  height: 800px;
+  
+  height: max-content;
   border-radius: 25px;
   margin: 10px;
   overflow-y: auto;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+}
+.images img{
+  height: 150px;
+  width: auto;
+  margin: 7px;
+  border-radius: 10px;
+  transition: 0.3s;
+  border: 2px solid var(--accent-color);
+  border-bottom-width: 5px;
+}
+.images img:hover{
+  height: 160px;
 }
 
 
@@ -294,27 +325,27 @@ main section:not(.profile-header) h2{
     grid-column: span 2 !important;
   }
 
-  .bio{
-    order: 1;
-    height: 200px;
+  
+  .tags{
+    height: max-content;
     min-height: 0;
   }
-  .tags{
-    order: 2;
-  }
-  .socials{
-    order: 3;
-  }
-  .portfolio{
-    order: 4;
-  }
-  .swaps{
-    order: 5;
+  .portfolio, .swaps{
+    height: 300px;
   }
 
-  .portfolio, .swaps{
-    height: 500px;
-  }
+  .images img{
+  height: 140px;
+  width: auto;
+  margin: 7px;
+  border-radius: 10px;
+  transition: 0.3s;
+  border: 2px solid var(--accent-color);
+  border-bottom-width: 5px;
+}
+.images img:hover{
+  height: 145px;
+}
 }
 
 @media (max-width: 600px) {

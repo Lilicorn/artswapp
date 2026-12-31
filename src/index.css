@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+@font-face {
+    font-family: 'Varela Round';
+    src: url('/VarelaRound-Regular.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+}
 
 :root{
     --card-size: 200px;
@@ -599,7 +604,15 @@ app-iframe{
 
 
 
+@keyframes mini-float {
+  from {
+        translate: 0 0.5px;
+    }
 
+    to {
+        translate: 0 -0.5px;
+    }
+}
 
 @keyframes float {
     from {

@@ -12,6 +12,12 @@
     transform-origin: top;
     border: 3px solid var(--accent-color);
     border-bottom-width: 6px;
+
+  animation: mini-float 1s ease-in-out infinite alternate;
+  
+}
+:scope.card:nth-child(even){
+  animation-delay: 0.5s;
 }
 
 .cardimage {

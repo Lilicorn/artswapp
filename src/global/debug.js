@@ -1,4 +1,4 @@
-export const imgdebug = ["/debug/car.jpg", "/debug/huh.jpg", "/debug/letöltés.jpg"]
+export const imgdebug = ["/debug/car.jpg", "/debug/huh.jpg", "/debug/letöltés.jpg", "/debug/blehhhhh.jpg"]
 
 export function createDemoUsers(count) {
     return Array.from({ length: count }, (_, index) => ({
@@ -7,7 +7,7 @@ export function createDemoUsers(count) {
         username: `artist${index + 1}_25charactersaaaugh`,
         profileImage: null,
         tags: ["lorem", "ipsum", "dolor", "sit"],
-        images: imgdebug.map(image => "../debug/" + image),
+        images: imgdebug,
         profileHref: "/profile/" + "?embed=1",
         
     }));
@@ -19,10 +19,11 @@ export function createDemoUsers2(count) {
         username: `artist${index + 1}_user`,
         profileImage: null,
         tags: ["lorem", "ipsum", "dolor", "sit"],
-        images: imgdebug.map(image => "../debug/" + image),
+        images: imgdebug,
         profileHref: "/auction/" + "?embed=1",
         auction: {
             endsAt: Date.now() + 1000 * 60 * 45 // pl. 45 perc múlva jár le
         }
     }));
 }
+
