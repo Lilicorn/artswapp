@@ -172,7 +172,7 @@ button:has(img){
     --tooltip-border-color: var(--accent-color);
 }
 
-.fa-solid{
+.fa{
     color: var(--accent-color);
     font-size: large;
     margin: 5px;
@@ -279,9 +279,15 @@ body.embed-mode header, body.embed-mode footer{
 
 .profile-dropdown-div{
     display: grid;
-    grid-template: 1fr 1fr / 50px minmax(0, 1fr) 30px;
+    grid-template: 1fr / minmax(0, 1fr) 30px;
     width: 100%;
     height: max-content;
+}
+
+.profile-dropdown-div>a{
+    display: grid;
+    grid-template: 1fr 1fr / 50px minmax(0, 1fr);
+    
     text-align: left;
 }
 
@@ -289,7 +295,7 @@ body.embed-mode header, body.embed-mode footer{
     margin: 0;
     font-size: 1rem;
 }
-.profile-dropdown-div > .nav-pfp, #displaymode{
+.profile-dropdown-div  .nav-pfp{
     grid-row: span 2;
     border-radius: 7px;
 }
@@ -341,7 +347,7 @@ username-div.app-username--wrapped .app-username-text{
 username-div.handle::before{
     content: "@";
 }
-tags{
+tags-div{
     cursor: default;
     display: flex;
     flex-wrap: wrap;
@@ -351,10 +357,10 @@ tags{
     margin: 10px;
     line-height: 10px;
 }
-tags h2{
+tags-div h2{
     width: 100%;
 }
-tag{
+tag-name{
     border: 1px solid var(--accent-color);
     border-radius: 25px;
     font-size: 0.8em;
@@ -363,10 +369,10 @@ tag{
     color: var(--text-color);
     transition: all 0.2s;
 }
-tag::before{
+tag-name::before{
     content: "#";
 }
-tag:hover{
+tag-name:hover{
     background-color: var(--accent-color);
     color: var(--complementary);
 }

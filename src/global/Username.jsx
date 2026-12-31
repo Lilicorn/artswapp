@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 
-export default function AppUsername({ children, className = "", style}) {
+export default function Username({ children, className = "", style}) {
     const usernameRef = useRef(null);
     const textRef = useRef(null);
 

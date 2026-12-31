@@ -3,7 +3,7 @@ import './logo.css'
 export default function Logo({ className = "" }) {
     return (
         <logo-div className={className}>
-            <a href="../pages/home.html">
+            <a href="/home">
                 <div className="logo">
                     <img src="../logo/a1.PNG" id="a1" />
                     <img src="../logo/r.PNG" id="r" />
