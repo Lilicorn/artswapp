@@ -13,7 +13,6 @@ function App() {
 
   const { pathname } = useLocation();
 
-
   return (
     <>
       <Header />
