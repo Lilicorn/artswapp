@@ -184,6 +184,7 @@ main section:not(.profile-header, .tags){
   
   height: 0;
   min-height: 100%;
+  
 }
 
 .bio, .profile-header{
@@ -196,6 +197,10 @@ main section:not(.profile-header, .tags){
 
 .socials{
   grid-column: span 1;
+}
+.socials ul{
+    list-style-type: none;
+    padding-inline-start: 10px;
 }
 
 .portfolio, .swaps{
@@ -265,9 +270,10 @@ main section:not(.profile-header) h2{
   border: 2px solid var(--accent-color);
   border-bottom-width: 5px;
 }
-.images img:hover{
+section.open .images img:hover{
   height: 160px;
 }
+/* :has(.open) looks for an .open DESCENDANT, which this structure doesn’t have. */
 
 
 
@@ -306,12 +312,12 @@ main section:not(.profile-header) h2{
 
 
   main{
-    grid-template-columns: repeat(2,1fr);
+    display: flex;
+    flex-flow: column nowrap;
     align-items: stretch;
   }
 
   main section{
-    grid-column: span 2 !important;
     grid-row: span 1;
     width: auto;
   }
@@ -322,14 +328,26 @@ main section:not(.profile-header) h2{
   }
   
   .tags, .socials{
-    grid-column: span 2 !important;
+    width: 70%;
+    align-self: center;
   }
+
+  .socials ul{
+    display: grid;
+    grid-template-columns: auto auto;
+    gap:7px 20px;
+        padding-inline-start: 15px;
+        
+
+  }
+  
 
   
   .tags{
     height: max-content;
     min-height: 0;
   }
+
   .portfolio, .swaps{
     height: 300px;
   }
@@ -343,7 +361,7 @@ main section:not(.profile-header) h2{
   border: 2px solid var(--accent-color);
   border-bottom-width: 5px;
 }
-.images img:hover{
+section.open .images img:hover{
   height: 145px;
 }
 }

@@ -119,10 +119,11 @@ const displayName = user?.displayName ?? "displayname";
             <section className="socials randomizer">
                 <h2>Socials</h2>
                 <ul>
-                    <li>a mellette levo tortenet</li>
-                    <li>reszponziv lesz</li>
-                    <li>ehhez kepest itt</li>
-                    <li>mert itt linkek vannak</li>
+                    <li>the tags next to it</li>
+                    <li>will b responsive</li>
+                    <li>to this section right here</li>
+                    <li>cuz this will be a list of links</li>
+                    <li>yeah</li>
                 </ul>
             </section>
             <section ref={portfolioRef} className={`portfolio randomizer${openSections.portfolio ? " open" : ""}`}>
