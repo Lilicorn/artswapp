@@ -2,16 +2,15 @@ import { useState } from "react";
 
 import { NavLink } from "react-router";
 import BubbleArrow from "./BubbleArrow";
-import { randomizeAccentColors } from "./display";
+import { randomizeAccentColors, navigationLinks } from "./display.js";
 import Logo from "./Logo";
-import Username from "./Username";
+import Username from "./Username.jsx";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { fas } from '@fortawesome/free-solid-svg-icons'
 
-const navigationLinks = [
-    ["Home", "/"],
-    ["Swapping", "/swapping"],
-    ["Auctions", "auction.html"],
-    ["Events", "#"],
-];
+library.add(fas)
+
 
 export default function Header() {
     const [openMenu, setOpenMenu] = useState(null);
@@ -20,7 +19,6 @@ export default function Header() {
     const toggleMenu = (menu) => {
         setOpenMenu((currentMenu) => currentMenu === menu ? null : menu);
     };
-
 
 
     const toggleDisplayMode = () => {
@@ -46,7 +44,7 @@ export default function Header() {
                     <input type="search" className="searchbar" placeholder="Search..." aria-label="Search" />
                     <div id="hamburber">
                         <button type="button" aria-label="Toggle navigation menu" aria-expanded={openMenu === "navigation"} onClick={() => toggleMenu("navigation")}>
-                            <span className="fa-solid fa-bars" aria-hidden="true"></span>
+                          <FontAwesomeIcon className="fa" icon="fa-solid fa-bars" aria-hidden="true"/>
                         </button>
                         <div id="mobileview" className={`dropdown-menu${openMenu === "navigation" ? " menu-open" : ""}`}>
                             <BubbleArrow className="dropdown-arrow" aria-hidden="true" />
@@ -65,13 +63,17 @@ export default function Header() {
                             <BubbleArrow className="dropdown-arrow" aria-hidden="true" />
 
                             <div className="profile-dropdown-div">
+                                <NavLink to={'/profile'} key={'/profile'}>
                                 <img className="nav-pfp" src="/debug/huh.jpg" alt="Profile" />
                                 <Username className="display">displayname woah yay</Username>
-                                <button type="button" id="displaymode" aria-label="Toggle color mode" onClick={toggleDisplayMode}>
-                                    <i id="modeicon" className={`fa-solid ${isDark ? "fa-moon" : "fa-sun"}`} aria-hidden="true"></i>
-                                </button>
                                 <Username className="handle">usernameinitsmaxlength111</Username>
 
+                                </NavLink>
+                                <button type="button" id="displaymode" aria-label="Toggle color mode" onClick={toggleDisplayMode}>
+                                         <FontAwesomeIcon className="fa" icon={`fa-solid ${isDark ? "fa-moon" : "fa-sun"}`} aria-hidden="true"/>
+                       
+                                </button>
+                                
                             </div>
 
                             <p id="userstatus">status</p>

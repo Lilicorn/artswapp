@@ -1,3 +1,10 @@
+export const navigationLinks = [
+    ["Home", "/home"],
+    ["Swapping", "/swapping"],
+    ["Auctions", "/auctions"],
+    ["Events", "/events"],
+];
+
 let previousColors = [];
 
 export function randomizeAccentColors() {

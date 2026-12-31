@@ -1,0 +1,420 @@
+@scope (profile-page) {
+body{
+  
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+
+  background-color: var(--background-color);
+  color: var(--text-color);
+
+  scrollbar-color: var(--accent-color) transparent;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+  scroll-padding-right: -30px;
+  
+
+
+}
+
+#banner{
+    background-color: var(--complementary);
+    width: 100%;
+     aspect-ratio: 3 / 1; /* amugy 2:1-es kepek jobban mukodnek vele */
+     margin-top: 60px;
+    max-height: 400px;
+    background-image: url("../debug/banner2.jpg");
+    background-size: cover;
+    background-position: center;
+    transition: 0.1s;
+}
+main{
+  padding: 0 25px;
+  margin: 0;
+  background-color: var(--background-color);
+  width: 100%;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+}
+
+
+.profile-header {
+  width: 100%;
+  height: max-content;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 20px;
+  margin: 0;
+  
+  margin-top: -25px;
+  box-sizing: border-box;
+}
+
+
+.fortheflex{
+  display: flex;
+  
+  gap: 20px;
+  flex-flow: row nowrap;
+  align-items: end;
+}
+
+
+
+.pfp {
+  width: 120px;
+  aspect-ratio: 1/1;
+  background-color: var(--accent-color);
+  border-radius: 15px;
+  border: 3px solid var(--accent-color);
+    border-bottom-width: 6px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  object-position: center;
+
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 6px;
+}
+
+.row {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.top-row > .display {
+  flex: 0 1 auto;
+  --app-username-min-size: 8px;
+}
+
+.top-row {
+  width: fit-content;
+  max-width: 100%;
+  gap: 8px;
+}
+
+.top-row > div {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.display {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+.handle {
+  color: #8a8a8a;
+  font-size: 0.9rem;
+}
+
+.swapslots {
+  font-size: 0.9rem;
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  justify-self: flex-end;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding-bottom: 6px;
+  width: 100%;
+}
+
+.buttons *{
+   font-size: 1.1em;
+  min-width: 70px;
+  width: 100%;
+  padding: 8px;
+  flex: 1;
+  border: 3px solid var(--accent-color);
+}
+
+
+
+main section:not(.profile-header){
+  position: relative;
+  background-color: var(--complementary);
+  border: 3px solid var(--accent-color);
+  border-bottom-width: 5px;
+  margin: 0;
+  border-radius: 25px;
+  padding: 10px;
+  align-content: start !important;
+  overflow: hidden;
+  
+}
+
+.profile-header, .tags{
+  grid-column: span 3;
+}
+
+.bio{
+  grid-column: span 2;
+  height: 0;
+  min-height: 100%;
+}
+
+.socials{
+  grid-column: span 1;
+}
+
+.portfolio, .swaps{
+  grid-column: span 3;
+  height: 300px;
+}
+
+main section:not(.profile-header) p{
+  padding: 0 10px;
+}
+
+main section:not(.profile-header) h2{
+  position: relative;
+  margin: 0;
+  padding: 10px;
+  padding-bottom: 0;
+  background-image: linear-gradient(to bottom, var(--complementary), var(--complementary), #ffffff00);
+
+}
+
+.buttonbg{
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: max-content;
+  padding: 10px;
+  background-image: linear-gradient(to top, var(--complementary), var(--complementary), #ffffff00);
+  display: flex;
+  justify-content: center;
+}
+.buttonbg button{
+  height: 35px;
+  width: 150px;
+  font-size: 0.9rem;
+
+}
+
+.open{
+  height: max-content;
+  min-height: 0;
+  grid-column: span 3; /* ? */
+}
+.open .buttonbg{
+  position: relative;
+  background: none;
+  margin: 0;
+  padding: 0;
+}
+
+.images{
+  background-color: var(--background-color);
+  height: 800px;
+  border-radius: 25px;
+  margin: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+
+
+@media (max-width: 800px) {
+
+#banner{
+  width: 100%;
+    height: calc(25vh + 65px);
+}
+
+  .profile-header {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-column: span 2;
+    gap: 10px;
+    padding: 0 10px;
+    height: max-content;
+  }
+  
+  .buttons {
+    grid-column: span 2;
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: none;
+    margin-top: 10px;
+  }
+  
+  
+  .top-row, 
+  .bottom-row, 
+  .fortheflex{
+    gap: 10px;
+  }
+
+
+  main{
+    grid-template-columns: repeat(2,1fr);
+    align-items: stretch;
+  }
+
+  main section{
+    grid-column: span 2 !important;
+    grid-row: span 1;
+    width: auto;
+  }
+
+  .buttons{
+  width: 100%;
+  align-self: center;
+  }
+  
+  .tags, .socials{
+    grid-column: span 2 !important;
+  }
+
+  .bio{
+    order: 1;
+    height: 200px;
+    min-height: 0;
+  }
+  .tags{
+    order: 2;
+  }
+  .socials{
+    order: 3;
+  }
+  .portfolio{
+    order: 4;
+  }
+  .swaps{
+    order: 5;
+  }
+
+  .portfolio, .swaps{
+    height: 500px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-header {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .fortheflex {
+    width: 100%;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .pfp {
+    width: 80px;
+    border-radius: 10px;
+  }
+
+  .profile-details {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    gap: 2px;
+  }
+
+  .top-row {
+    width: fit-content;
+  }
+
+  .display {
+    font-size: 1.2rem;
+  }
+
+  .top-row,
+  .bottom-row,
+  .fortheflex {
+    gap: 5px;
+  }
+
+  .handle,
+  .swapslots {
+    font-size: 0.8rem;
+  }
+
+  .buttons * {
+    min-width: 0;
+    padding: 6px;
+  }
+
+  .buttons {
+    grid-column: span 1;
+  }
+
+  section{
+    font-size: 0.95rem;
+  }
+
+  main section:not(.profile-header) h2{
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 370px) {
+  
+  .profile-header {
+    margin-top: -15px;
+  }
+
+  .profile-details {
+    gap: 1px;
+  }
+
+  .pfp {
+    width: 65px;
+  }
+
+  .display {
+    font-size: 1rem;
+  }
+
+
+  .handle,
+  .swapslots {
+    font-size: 0.7rem;
+  }
+
+  section{
+    font-size: 0.8rem;
+  }
+
+  h2{
+    font-size: 1rem;
+  }
+}
+
+main section.open {
+  height: max-content;
+  min-height: 0;
+  overflow: visible;
+}
+}
